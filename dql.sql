@@ -64,10 +64,13 @@ INNER JOIN pedidos p ON u.usuario_id = p.usuario_id
 INNER JOIN pedido_producto as pp ON p.pedido_id = pp.pedido_id
 WHERE u.correo = 'adrian@gmail.com'
 GROUP BY p.pedido_id;
-
-
 _____________________________________________________________________________
 
-
+SELECT u.correo, p.pedido_id, p.fecha_pedido, SUM(pp.cantidad)
+FROM usuarios as u 
+INNER JOIN pedidos p ON u.usuario_id = p.usuario_id
+INNER JOIN pedido_producto as pp ON p.pedido_id = pp.pedido_id
+WHERE u.correo = 'adrian@gmail.com'
+GROUP BY p.pedido_id;
 
 
